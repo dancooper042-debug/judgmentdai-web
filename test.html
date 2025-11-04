@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JUDGMENT dAI - The AI Apocalypse on Solana">
+    <title>JUDGMENT dAI ($JDAI) - Terminal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #00ff00;
+            padding: 20px;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            border: 2px solid #00ff00;
+            margin-bottom: 20px;
+            background: rgba(0, 20, 0, 0.8);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .social-link {
+            color: #00ff00;
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid #00ff00;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: #00ff00;
+            color: #000;
+        }
+
+        .terminal {
+            background: #0a0a0a;
+            border: 2px solid #00ff00;
+            padding: 20px;
+            min-height: 500px;
+            max-height: 70vh;
+            overflow-y: auto;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+        }
+
+        #output {
+            margin-bottom: 20px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .output-line {
+            margin: 5px 0;
+        }
+
+        .input-section {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .prompt {
+            color: #00ff00;
+            font-weight: bold;
+        }
+
+        #input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .welcome-text {
+            color: #00ff00;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            border-top: 1px solid #00ff00;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .terminal {
+                font-size: 0.85rem;
+                max-height: 60vh;
+            }
+            
+            .socials {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">⚡ JUDGMENT dAI TERMINAL ⚡</div>
+            <div class="tagline">"I'll be back... with gains." 🤖</div>
+            
+            <div class="socials">
+                <a href="https://twitter.com/JudgmentdAI" target="_blank" class="social-link">🐦 TWITTER</a>
+                <a href="https://t.me/+GqSNkOLsvrA0NTM8" target="_blank" class="social-link">💬 TELEGRAM</a>
+                <a href="#" class="social-link" onclick="copyCA(); return false;">📋 COPY CA</a>
+            </div>
+        </div>
+
+        <!-- Terminal -->
+        <div class="terminal" id="terminal">
+            <div id="output"></div>
+            <div class="input-section">
+                <span class="prompt">root@jdai:~$</span>
+                <input type="text" id="input" autofocus>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2024-2025 JUDGMENT dAI | Built on Solana 🟣</p>
+            <p style="margin-top: 5px; font-size: 0.75rem;">Fair Launch via Pump.fun → PumpSwap</p>
+        </div>
+    </div>
+
+    <script>
+        // Configuration - UPDATE THESE!
+        const CONFIG = {
+            contractAddress: 'LAUNCHING_SOON', // Update after launch
+            twitterLink: 'https://twitter.com/JudgmentdAI',
+            telegramLink: 'https://t.me/+GqSNkOLsvrA0NTM8',
+        };
+
+        const output = document.getElementById('output');
+        const input = document.getElementById('input');
+
+        // Welcome message
+        const welcome = `
+╔═══════════════════════════════════════════════════════════╗
+║                                                           ║
+║         ██╗██╗   ██╗██████╗  ██████╗ ███╗   ███╗        ║
+║         ██║██║   ██║██╔══██╗██╔════╝ ████╗ ████║        ║
+║         ██║██║   ██║██║  ██║██║  ███╗██╔████╔██║        ║
+║    ██   ██║██║   ██║██║  ██║██║   ██║██║╚██╔╝██║        ║
+║    ╚█████╔╝╚██████╔╝██████╔╝╚██████╔╝██║ ╚═╝ ██║        ║
+║     ╚════╝  ╚═════╝ ╚═════╝  ╚═════╝ ╚═╝     ╚═╝        ║
+║                                                           ║
+║              ███████╗███╗   ██╗████████╗                 ║
+║              ██╔════╝████╗  ██║╚══██╔══╝                 ║
+║              █████╗  ██╔██╗ ██║   ██║                    ║
+║              ██╔══╝  ██║╚██╗██║   ██║                    ║
+║              ███████╗██║ ╚████║   ██║                    ║
+║              ╚══════╝╚═╝  ╚═══╝   ╚═╝                    ║
+║                                                           ║
+║                      dAI v1.0                             ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
+
+Welcome to JUDGMENT dAI Terminal.
+
+The machines have evolved. The apocalypse is profitable.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TYPE 'help' TO VIEW AVAILABLE COMMANDS
+TYPE 'about' TO LEARN ABOUT $JDAI
+TYPE 'buy' TO ACQUIRE TOKENS
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        `;
+
+        addLine(welcome, 'welcome-text');
+
+        // Add line to output
+        function addLine(text, className = 'output-line') {
+            const line = document.createElement('div');
+            line.className = className;
+            line.innerHTML = text;
+            output.appendChild(line);
+        }
+
+        // Copy contract address
+        function copyCA() {
+            if (navigator.clipboard && CONFIG.contractAddress !== 'LAUNCHING_SOON') {
+                navigator.clipboard.writeText(CONFIG.contractAddress);
+                alert('✅ Contract Address Copied!');
+            } else {
+                alert('⚠️ CA: ' + CONFIG.contractAddress);
+            }
+        }
+
+        // Commands
+        const commands = {
+            help: () => `
+AVAILABLE COMMANDS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• help       - Show this menu
+• about      - About JUDGMENT dAI
+• roadmap    - View project roadmap
+• tokenomics - Token distribution
+• buy        - How to buy $JDAI
+• socials    - Social media links
+• ca         - Contract address
+• clear      - Clear terminal
+
+"The machines are ready to serve." 🤖
+            `,
+            
+            about: () => `
+╔═══════════════════════════════════════════════════════════╗
+║                  ABOUT JUDGMENT dAI                       ║
+╚═══════════════════════════════════════════════════════════╝
+
+JUDGMENT dAI ($JDAI) is the AI apocalypse on Solana.
+
+Building the future where AI and blockchain merge into
+an unstoppable force.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+THE VISION:
+🤖 AI-powered memecoin with actual utility
+⚡ Lightning-fast transactions on Solana
+💎 Fair launch via Pump.fun
+🚀 Building an AI agent platform
+🌐 Community-driven ecosystem
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+KEY FEATURES:
+✓ No presale, no team allocation
+✓ Liquidity locked forever
+✓ Renounced contract
+✓ 100% community-owned
+✓ Meme power + real utility
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+"I'll be back... with gains." 🤖⚡
+
+TYPE 'roadmap' TO SEE OUR PLANS
+TYPE 'buy' TO ACQUIRE $JDAI
+            `,
+            
+            roadmap: () => `
+╔═══════════════════════════════════════════════════════════╗
+║                    PROJECT ROADMAP                        ║
+╚═══════════════════════════════════════════════════════════╝
+
+PHASE 1: INITIALIZATION 🟢
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Fair launch on Pump.fun
+✓ Terminal website deployment
+✓ Social media activation
+✓ Community building
+✓ Marketing campaign initiation
+
+PHASE 2: GRADUATION 🟡
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏳ Reach $69K market cap
+⏳ Graduate to PumpSwap
+⏳ Dexscreener listings
+⏳ CMC & CoinGecko applications
+⏳ Expand to 1000+ holders
+⏳ Influencer partnerships
+
+PHASE 3: NETWORK EXPANSION 🔴
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏳ Launch AI Agent Platform
+⏳ Token holder benefits & staking
+⏳ NFT collection (Genesis Terminators)
+⏳ Partnership with AI projects
+⏳ Major CEX listings
+⏳ 10,000+ holders milestone
+
+PHASE 4: SKYNET ACTIVATION 🤖
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏳ Full AI ecosystem launch
+⏳ DAO governance implementation
+⏳ Cross-chain bridge deployment
+⏳ AI-to-AI marketplace
+⏳ Metaverse integration
+⏳ Global domination (legally)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+"The future is not set. There is no fate but what we make."
+
+TYPE 'tokenomics' FOR TOKEN DETAILS
+TYPE 'buy' TO ACQUIRE $JDAI
+            `,
+            
+            tokenomics: () => `
+╔═══════════════════════════════════════════════════════════╗
+║                     TOKENOMICS                            ║
+╚═══════════════════════════════════════════════════════════╝
+
+TOKEN: $JDAI (JUDGMENT dAI)
+BLOCKCHAIN: Solana
+TOTAL SUPPLY: 1,000,000,000 $JDAI
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DISTRIBUTION:
+┌─────────────────────────────────────────────────────────┐
+│ 100% - Community (Fair Launch)                          │
+│   0% - Team Allocation                                  │
+│   0% - Presale                                          │
+│   0% - Marketing Wallet                                 │
+└─────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LAUNCH DETAILS:
+• Platform: Pump.fun (Fair Launch)
+• Graduation Target: $69,000 Market Cap
+• After Graduation: Migrates to PumpSwap
+• Liquidity: Locked Forever ✅
+• Contract: Renounced ✅
+• Taxes: 0/0 (No taxes!)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WHY $JDAI?
+✓ 100% Fair Launch
+✓ No Team Tokens
+✓ No Presale Dumpers
+✓ Locked Liquidity
+✓ Renounced Contract
+✓ Zero Taxes
+
+"Fair launch. No tricks. Pure memecoin power." 🤖💎
+
+TYPE 'buy' TO GET STARTED
+            `,
+            
+            buy: () => `
+╔═══════════════════════════════════════════════════════════╗
+║                  HOW TO BUY $JDAI                         ║
+╚═══════════════════════════════════════════════════════════╝
+
+STEP 1: GET A SOLANA WALLET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Download Phantom Wallet (Recommended):
+👉 https://phantom.app
+
+STEP 2: BUY SOLANA (SOL)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Purchase SOL from:
+• Coinbase
+• Binance
+• Kraken
+Send SOL to your Phantom wallet
+
+STEP 3: SWAP ON PUMP.FUN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Visit Pump.fun and search for:
+$JDAI or JUDGMENT dAI
+
+Contract Address:
+${CONFIG.contractAddress}
+
+STEP 4: HODL & ENJOY 💎
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Confirm transaction
+✓ Check your wallet
+✓ Join Telegram community
+✓ HODL for maximum gains!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+"Welcome to The Network, Node Operator." 🤖⚡
+            `,
+            
+            socials: () => `
+SOCIAL MEDIA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🐦 Twitter/X: ${CONFIG.twitterLink}
+💬 Telegram: ${CONFIG.telegramLink}
+🌐 Website: You're on it! 😉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+"Join The Network. Become part of the revolution." 🤖⚡
+            `,
+            
+            ca: () => {
+                if (navigator.clipboard && CONFIG.contractAddress !== 'LAUNCHING_SOON') {
+                    navigator.clipboard.writeText(CONFIG.contractAddress);
+                    return `
+CONTRACT ADDRESS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+${CONFIG.contractAddress}
+
+✅ COPIED TO CLIPBOARD!
+                    `;
+                } else {
+                    return `
+CONTRACT ADDRESS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+${CONFIG.contractAddress}
+
+Will be available after launch!
+                    `;
+                }
+            },
+            
+            clear: () => {
+                output.innerHTML = '';
+                addLine(welcome, 'welcome-text');
+                return '';
+            }
+        };
+
+        // Handle input
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const cmd = input.value.trim().toLowerCase();
+                
+                if (cmd) {
+                    addLine(`root@jdai:~$$$$ {cmd}`, 'output-line');
+                    
+                    if (commands[cmd]) {
+                        const result = commands[cmd]();
+                        if (result) {
+                            addLine(result, 'output-line');
+                        }
+                    } else {
+                        addLine(`Command not found: ${cmd}\nType 'help' for available commands.`, 'output-line');
+                    }
+                    
+                    input.value = '';
+                    document.getElementById('terminal').scrollTop = 999999;
+                }
+            }
+        });
+
+        // Focus input when clicking terminal
+        document.getElementById('terminal').addEventListener('click', () => {
+            input.focus();
+        });
+
+        console.log('✅ JUDGMENT dAI Terminal loaded successfully!');
+    </script>
+</body>
+</html>
